@@ -1476,10 +1476,15 @@ export class PopfileTextDocument extends TextDocumentBase<Dependencies, Globals,
 		if (this.uri.basename().startsWith("mvm_")) {
 			const waveSchedule = documentSymbols.find((documentSymbol) => documentSymbol.key.text.toLowerCase() != "#base")
 			if (waveSchedule?.children) {
+				const date = new Date()
 				codeLens.push({
 					range: waveSchedule.key.range,
 					command: {
-						title: "$(output-view-icon) Wave Status Preview",
+						// "how does VSC spit out wave nonsense again"
+						// https://discord.com/channels/265211565882605568/622866734344437790/1577066447514107997
+						title: date.getMonth() == 3 && date.getDate() == 1
+							? "$(sparkle) Wave Nonsense Preview"
+							: "$(output) Wave Status Preview",
 						command: "vscode-vdf.showWaveStatusPreviewToSide"
 					}
 				})

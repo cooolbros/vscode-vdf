@@ -120,7 +120,10 @@ export function showWaveStatusPreviewToSide(
 		)
 
 		// https://microsoft.github.io/vscode-codicons/dist/codicon.html
-		webviewPanel.iconPath = new vscode.ThemeIcon("output")
+		const date = new Date()
+		webviewPanel.iconPath = date.getMonth() == 3 && date.getDate() == 1
+			? new vscode.ThemeIcon("sparkle")
+			: new vscode.ThemeIcon("output")
 
 		const stack = new AsyncDisposableStack()
 		webviewPanel.onDidDispose(async () => await stack.disposeAsync())
