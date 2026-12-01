@@ -929,6 +929,19 @@ export class PopfileTextDocument extends TextDocumentBase<Dependencies, Globals,
 
 		// #region TFBot
 
+		const validateItemReference: RefineReference<PopfileTextDocumentDiagnosticsContext> = (name, detail, documentSymbol, path, diagnostics, context, definitions) => {
+			const prefabs: string[] = definitions[0].data.prefabs
+			if (prefabs.includes("weapon_sapper")) {
+				diagnostics.push({
+					range: detail.range,
+					severity: DiagnosticSeverity.Warning,
+					code: "sapper-crash",
+					source: "popfile",
+					message: `TFBot with sapper '${detail.text}' will cause server crash`
+				})
+			}
+		}
+
 		const validateItemAttributes = (): Validate<VDFDocumentSymbol, PopfileTextDocumentDiagnosticsContext> => {
 			const validateItemNameOwner: RefineReference<PopfileTextDocumentDiagnosticsContext> = (name, detail, documentSymbol, path, diagnostics, context) => {
 				const result = collectTFBotItems(path, context.content.definitionReferences.definitions)!
@@ -984,7 +997,7 @@ export class PopfileTextDocument extends TextDocumentBase<Dependencies, Globals,
 			"Attributes": [d.string(d.set(values.attributes)), KeyDistinct.None],
 			"BehaviorModifiers": d.string(d.set(values.behaviormodifiers)),
 			"CharacterAttributes": d.documentSymbols({ [unknown]: () => { } }),
-			"Item": [d.string(d.reference(types.item, "itemsGame")), KeyDistinct.None],
+			"Item": [d.string(d.reference(types.item, "itemsGame", validateItemReference)), KeyDistinct.None],
 			"ItemAttributes": [validateItemAttributes(), KeyDistinct.None],
 			"MaxVisionRange": d.string(d.float()),
 			"Skill": d.string(d.set(values.skill)),

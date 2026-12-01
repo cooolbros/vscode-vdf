@@ -72,6 +72,18 @@ export const ItemsGameSchema = (document: VDFTextDocument) => {
 				const definitions = new Collection<Definition>()
 				const references = new Collection<VDFText>()
 
+				const splitPrefabs = function*(value: VDFText) {
+					for (const match of value.text.matchAll(/\w+/g)) {
+						const character = value.range.start.character
+						const prefabReference = match[0]
+						const start = match.index
+						const startPosition = value.range.start.with({ character: character + start })
+						const endPosition = value.range.start.with({ character: character + start + prefabReference.length })
+						const range = new VDFRange(startPosition, endPosition)
+						yield { prefab: prefabReference, range: range }
+					}
+				}
+
 				const languageToken = (documentSymbol: VDFDocumentSymbol) => {
 					if (documentSymbol.value != undefined) {
 						references.set(null, types.string, types.string.test(documentSymbol.value.text) ? types.string.toDefinition(documentSymbol.value.text) : documentSymbol.value.text, documentSymbol.value)
@@ -80,14 +92,8 @@ export const ItemsGameSchema = (document: VDFTextDocument) => {
 
 				const prefab = (documentSymbol: VDFDocumentSymbol) => {
 					if (documentSymbol.value != undefined) {
-						for (const match of documentSymbol.value.text.matchAll(/\w+/g)) {
-							const character = documentSymbol.value.range.start.character
-							const prefabReference = match[0]
-							const start = match.index
-							const startPosition = documentSymbol.value.range.start.with({ character: character + start })
-							const endPosition = documentSymbol.value.range.start.with({ character: character + start + prefabReference.length })
-							const range = new VDFRange(startPosition, endPosition)
-							references.set(null, types.prefab, prefabReference, { text: prefabReference, range: range, tokenRange: range, quoted: false })
+						for (const { prefab, range } of splitPrefabs(documentSymbol.value)) {
+							references.set(null, types.prefab, prefab, { text: prefab, range: range, tokenRange: range, quoted: false })
 						}
 					}
 				}
@@ -301,7 +307,15 @@ export const ItemsGameSchema = (document: VDFTextDocument) => {
 								detail: undefined,
 								documentation: { kind: MarkupKind.Markdown, value: documentation },
 								conditional: documentSymbol.conditional ?? undefined,
-								completionItem: { label: name.value!.text, documentation: { kind: MarkupKind.Markdown, value: documentation }, data: data }
+								completionItem: { label: name.value!.text, documentation: { kind: MarkupKind.Markdown, value: documentation }, data: data },
+								data: {
+									prefabs: documentSymbol.children
+										.values()
+										.filter((documentSymbol) => documentSymbol.key.text.toLowerCase() == "prefab")
+										.flatMap((documentSymbol) => documentSymbol.value != undefined ? splitPrefabs(documentSymbol.value) : [])
+										.map((prefab) => prefab.prefab)
+										.toArray()
+								}
 							})
 						}
 
