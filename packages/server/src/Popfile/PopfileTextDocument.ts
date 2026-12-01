@@ -11,6 +11,7 @@ import { resolvePath } from "common/resolvePath"
 import { removeSoundChars } from "common/soundChars"
 import { Uri } from "common/Uri"
 import { type VSCodeVDFConfiguration } from "common/VSCodeVDFConfiguration"
+import { VDFFormat, type VDFConfig } from "formatter"
 import { posix } from "path"
 import { combineLatest, connectable, defer, finalize, firstValueFrom, map, Observable, of, ReplaySubject, share, switchMap, type Connectable } from "rxjs"
 import { VDFIndentation, VDFNewLine, VDFRange } from "vdf"
@@ -27,6 +28,7 @@ import { TextDocumentBase } from "../TextDocumentBase"
 import { VDFTextDocument } from "../VDF/VDFTextDocument"
 import type { RegisterTextDocumentCapabilitiesParams, TextDocument, VDFLanguageServer } from "../VDFLanguageServer"
 import type { BSP, GlobalDefinitionReferences, VDFWorkspace } from "../VDFWorkspace"
+import { initFormatter } from "../wasm/formatter"
 import keys from "./keys.json"
 import values from "./values.json"
 
@@ -1496,19 +1498,43 @@ export class PopfileTextDocument extends TextDocumentBase<Dependencies, Globals,
 	}
 
 	public async onDocumentFormatting(params: DocumentFormattingParams): Promise<string> {
-		const documentFormattingConfiguration = (await firstValueFrom(this.documentConfiguration$)).popfile.format
+		const documentFormattingConfiguration = await firstValueFrom(this.documentConfiguration$)
+		const configuration = documentFormattingConfiguration.popfile.format
 
-		const options: VDFFormatStringifyOptions = {
-			indentation: params.options.insertSpaces ? VDFIndentation.Spaces : VDFIndentation.Tabs,
-			insertNewlineBeforeObjects: documentFormattingConfiguration.insertNewlineBeforeObjects,
-			quotes: documentFormattingConfiguration.quotes,
-			tabSize: params.options.tabSize,
-			tabs: documentFormattingConfiguration.tabs,
-			newLine: VDFNewLine.LF,
-			insertFinalNewline: params.options.insertFinalNewline ?? false,
+		if (documentFormattingConfiguration.useExperimentalWASMFormatter) {
+			await initFormatter()
+
+			const config: VDFConfig = {
+				eol: "lf",
+				indentation: params.options.insertSpaces ? { Spaces: { tab_size: params.options.tabSize } } : "Tabs",
+				tabs: configuration.tabs,
+				quotes: configuration.quotes ? "all" : "auto",
+				insertNewlineBeforeObjects: configuration.insertNewlineBeforeObjects,
+				insertOpenBraceOnNewLine: true,
+				insertFinalNewline: params.options.insertFinalNewline ?? true,
+			}
+
+			const t0 = performance.now()
+			const out = VDFFormat(this.getText(), config)
+			console.log(`VDFFormat: ${performance.now() - t0} ms`)
+			return out
 		}
+		else {
+			const options: VDFFormatStringifyOptions = {
+				indentation: params.options.insertSpaces ? VDFIndentation.Spaces : VDFIndentation.Tabs,
+				insertNewlineBeforeObjects: configuration.insertNewlineBeforeObjects,
+				quotes: configuration.quotes,
+				tabSize: params.options.tabSize,
+				tabs: configuration.tabs,
+				newLine: VDFNewLine.LF,
+				insertFinalNewline: params.options.insertFinalNewline ?? false,
+			}
 
-		return formatVDF(this.getText(), PopfileTextDocument.VDFParserOptions, options)
+			const t0 = performance.now()
+			const out = formatVDF(this.getText(), PopfileTextDocument.VDFParserOptions, options)
+			console.log(`formatVDF: ${performance.now() - t0} ms`)
+			return out
+		}
 	}
 
 	public async getDocumentLinks(): Promise<DocumentLinkResolve[]> {

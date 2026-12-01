@@ -506,6 +506,8 @@ importers:
         specifier: ^3.2.0
         version: 3.2.0
 
+  packages/formatter: {}
+
   packages/hudanimations-documentsymbols:
     devDependencies:
       tsconfig:
@@ -550,6 +552,9 @@ importers:
       dedent:
         specifier: ^1.7.2
         version: 1.7.2
+      formatter:
+        specifier: workspace:*
+        version: link:../formatter
       hudanimations-documentsymbols:
         specifier: workspace:*
         version: link:../hudanimations-documentsymbols

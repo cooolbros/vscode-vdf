@@ -1,5 +1,5 @@
 [workspace]
-members = ["packages/bsp", "packages/vtf", "packages/vtf-canvas", "packages/vtf-png"]
+members = ["packages/bsp", "packages/formatter", "packages/vtf", "packages/vtf-canvas", "packages/vtf-png"]
 resolver = "2"
 
 [profile.release]
@@ -9,4 +9,4 @@ opt-level = 3
 bincode = { version = "2.0.1", features = ["derive", "serde"] }
 derive_more = { version = "2.1.1", features = ["display"] }
 thiserror = "2.0.18"
-wasm-bindgen = "0.2.125"
+wasm-bindgen = "0.2.130"

@@ -7,6 +7,7 @@ import type { RefCountAsyncDisposableFactory } from "common/RefCountAsyncDisposa
 import { resolvePath } from "common/resolvePath"
 import { Uri } from "common/Uri"
 import type { VSCodeVDFConfiguration } from "common/VSCodeVDFConfiguration"
+import { HUDAnimationsFormat, type HUDAnimationsConfig } from "formatter"
 import { getHUDAnimationsDocumentSymbols, HUDAnimationsDocumentSymbols, HUDAnimationStatementType } from "hudanimations-documentsymbols"
 import { formatHUDAnimations, type HUDAnimationsFormatStringifyOptions } from "hudanimations-format"
 import { BehaviorSubject, combineLatest, defer, distinctUntilChanged, finalize, firstValueFrom, identity, map, Observable, of, ReplaySubject, share, switchMap } from "rxjs"
@@ -21,6 +22,7 @@ import { TextDocumentBase, type ColourInformationStringify, type Decoration, typ
 import clientscheme from "../VDF/clientscheme.json"
 import type { RegisterTextDocumentCapabilitiesParams, TextDocument, VDFLanguageServer } from "../VDFLanguageServer"
 import type { GlobalDefinitionReferences, VDFWorkspace } from "../VDFWorkspace"
+import { initFormatter } from "../wasm/formatter"
 import eventFiles from "./eventFiles.json"
 
 interface Dependencies {
@@ -731,16 +733,42 @@ export class HUDAnimationsTextDocument extends TextDocumentBase<Dependencies, Gl
 	}
 
 	public async onDocumentFormatting(params: DocumentFormattingParams): Promise<string> {
-		const documentFormattingConfiguration = (await firstValueFrom(this.documentConfiguration$)).hudanimations.format
+		const documentFormattingConfiguration = (await firstValueFrom(this.documentConfiguration$))
+		const configuration = documentFormattingConfiguration.hudanimations.format
 
-		const options: HUDAnimationsFormatStringifyOptions = {
-			layoutScope: documentFormattingConfiguration.layoutScope,
-			tabs: documentFormattingConfiguration.tabs,
-			breakAfterEvent: documentFormattingConfiguration.insertNewlineAfterEvents,
-			insertFinalNewline: params.options.insertFinalNewline ?? false,
+		if (documentFormattingConfiguration.useExperimentalWASMFormatter) {
+			await initFormatter()
+
+			const config: HUDAnimationsConfig = {
+				eol: "lf",
+				indentation: params.options.insertSpaces ? { Spaces: { tab_size: params.options.tabSize } } : "Tabs",
+				tabs: configuration.tabs,
+				quotes: "auto",
+				layoutScope: configuration.layoutScope,
+				fixUnknownInterpolator: false,
+				insertOpenBraceOnNewLine: true,
+				insertNewLineAfterEvent: configuration.insertNewlineAfterEvents,
+				insertFinalNewline: params.options.insertFinalNewline ?? true,
+			}
+
+			const t0 = performance.now()
+			const out = HUDAnimationsFormat(this.getText(), config)
+			console.log(`HUDAnimationsFormat: ${performance.now() - t0} ms`)
+			return out
 		}
+		else {
+			const options: HUDAnimationsFormatStringifyOptions = {
+				layoutScope: configuration.layoutScope,
+				tabs: configuration.tabs,
+				breakAfterEvent: configuration.insertNewlineAfterEvents,
+				insertFinalNewline: params.options.insertFinalNewline ?? false,
+			}
 
-		return formatHUDAnimations(this.getText(), options)
+			const t0 = performance.now()
+			const out = formatHUDAnimations(this.getText(), options)
+			console.log(`formatHUDAnimations: ${performance.now() - t0} ms`)
+			return out
+		}
 	}
 
 	public async getDocumentLinks(): Promise<DocumentLinkResolve[]> {

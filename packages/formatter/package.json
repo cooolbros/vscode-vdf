@@ -1,0 +1,17 @@
+{
+    "name": "formatter",
+    "private": true,
+    "exports": {
+        ".": {
+            "default": "./pkg/formatter.js",
+            "types": "./pkg/formatter.d.ts"
+        },
+        "./formatter_bg.wasm": {
+            "default": "./pkg/formatter_bg.wasm"
+        }
+    },
+    "scripts": {
+        "dev": "cargo watch --ignore pkg -- wasm-pack build --dev --target web --no-pack",
+        "build": "wasm-pack build --release --target web --no-pack"
+    }
+}

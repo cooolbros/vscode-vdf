@@ -6,6 +6,7 @@ import { shareReplayUntilDisposed } from "common/operators/shareReplayUntilDispo
 import type { RefCountAsyncDisposableFactory } from "common/RefCountAsyncDisposableFactory"
 import { Uri } from "common/Uri"
 import type { VSCodeVDFConfiguration } from "common/VSCodeVDFConfiguration"
+import { VDFFormat, type VDFConfig } from "formatter"
 import { combineLatest, defer, firstValueFrom, identity, map, Observable, of } from "rxjs"
 import { VDFIndentation, VDFNewLine, VDFRange, type VDFParserOptions } from "vdf"
 import { VDFDocumentSymbols, type VDFDocumentSymbol } from "vdf-documentsymbols"
@@ -19,6 +20,7 @@ import type { ColourInformationStringify, Decoration, DocumentLinkResolve, Parti
 import { TextDocumentBase } from "../TextDocumentBase"
 import { type TextDocument, type VDFLanguageServer } from "../VDFLanguageServer"
 import { VDFFileType, VDFWorkspace, type GlobalDefinitionReferences } from "../VDFWorkspace"
+import { initFormatter } from "../wasm/formatter"
 import { ClientSchemeSchema } from "./schemas/ClientSchemeSchema"
 import { GameMenuSchema } from "./schemas/GameMenuSchema"
 import { GameSoundsManifestSchema } from "./schemas/GameSoundsManifestSchema"
@@ -396,19 +398,43 @@ export class VDFTextDocument extends TextDocumentBase<Dependencies, Globals, VDF
 	}
 
 	public async onDocumentFormatting(params: DocumentFormattingParams): Promise<string> {
-		const documentFormattingConfiguration = (await firstValueFrom(this.documentConfiguration$)).vdf.format
+		const documentFormattingConfiguration = await firstValueFrom(this.documentConfiguration$)
+		const configuration = documentFormattingConfiguration.vdf.format
 
-		const options: VDFFormatStringifyOptions = {
-			indentation: params.options.insertSpaces ? VDFIndentation.Spaces : VDFIndentation.Tabs,
-			insertNewlineBeforeObjects: documentFormattingConfiguration.insertNewlineBeforeObjects,
-			quotes: documentFormattingConfiguration.quotes,
-			tabSize: params.options.tabSize,
-			tabs: documentFormattingConfiguration.tabs,
-			newLine: VDFNewLine.LF,
-			insertFinalNewline: params.options.insertFinalNewline ?? false,
+		if (documentFormattingConfiguration.useExperimentalWASMFormatter) {
+			await initFormatter()
+
+			const config: VDFConfig = {
+				eol: "lf",
+				indentation: params.options.insertSpaces ? { Spaces: { tab_size: params.options.tabSize } } : "Tabs",
+				tabs: configuration.tabs,
+				quotes: configuration.quotes ? "all" : "auto",
+				insertNewlineBeforeObjects: configuration.insertNewlineBeforeObjects,
+				insertOpenBraceOnNewLine: true,
+				insertFinalNewline: params.options.insertFinalNewline ?? true,
+			}
+
+			const t0 = performance.now()
+			const out = VDFFormat(this.getText(), config)
+			console.log(`VDFFormat: ${performance.now() - t0} ms`)
+			return out
 		}
+		else {
+			const options: VDFFormatStringifyOptions = {
+				indentation: params.options.insertSpaces ? VDFIndentation.Spaces : VDFIndentation.Tabs,
+				insertNewlineBeforeObjects: configuration.insertNewlineBeforeObjects,
+				quotes: configuration.quotes,
+				tabSize: params.options.tabSize,
+				tabs: configuration.tabs,
+				newLine: VDFNewLine.LF,
+				insertFinalNewline: params.options.insertFinalNewline ?? false,
+			}
 
-		return formatVDF(this.getText(), this.VDFParserOptions, options)
+			const t0 = performance.now()
+			const out = formatVDF(this.getText(), this.VDFParserOptions, options)
+			console.log(`formatVDF: ${performance.now() - t0} ms`)
+			return out
+		}
 	}
 
 	public async getDocumentLinks(): Promise<DocumentLinkResolve[]> {

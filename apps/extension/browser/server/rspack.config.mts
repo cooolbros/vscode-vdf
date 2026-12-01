@@ -43,7 +43,11 @@ export default defineConfig(async (env, argv) => ({
 						}
 					} as SwcLoaderOptions
 				}
-			}
+			},
+			{
+				test: /\.wasm$/,
+				type: "asset/bytes",
+			},
 		]
 	},
 	performance: {

@@ -559,7 +559,7 @@
     },
     "scripts": {
         "vscode:prepublish": "pnpm build",
-        "dev": "turbo dev --concurrency=12",
+        "dev": "turbo dev --concurrency=16",
         "dev:docs": "turbo dev --filter=docs",
         "build": "turbo build",
         "build:extension": "turbo build --filter=desktop-client --filter=desktop-server --filter=browser-client --filter=browser-server",

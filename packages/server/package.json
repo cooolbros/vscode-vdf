@@ -8,6 +8,7 @@
         "client": "workspace:*",
         "common": "workspace:*",
         "dedent": "^1.7.2",
+        "formatter": "workspace:*",
         "hudanimations-documentsymbols": "workspace:*",
         "hudanimations-format": "workspace:*",
         "string-similarity": "^4.0.4",

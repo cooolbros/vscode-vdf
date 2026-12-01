@@ -1,0 +1,16 @@
+[package]
+name = "formatter"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+hudpack = { git = "https://github.com/cooolbros/HUDPack", version = "0.1.0", features = ["wasm"] }
+serde = { version = "1.0.229", features = ["derive"] }
+tsify = { version = "0.5.8", features = ["js"] }
+wasm-bindgen = { workspace = true }
+
+[profile.release]
+lto = true
