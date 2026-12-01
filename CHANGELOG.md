@@ -1,5 +1,9 @@
 # Change Log
 
+## [6.1.0]
+ - Add experimental WASM formatter which can be enabled by setting `vscode-vdf.useExperimentalWASMFormatter` to `true`
+ - [Popfile] Add TFBot sapper server crash diagnostic
+
 ## [6.0.6]
  - [VGUI] Fix crash caused by `scripts/hudanimations_manifest.txt`
  - [VGUI] Fix crash caused by `resource/sourcescheme.res` or `resource/chatscheme.res`
