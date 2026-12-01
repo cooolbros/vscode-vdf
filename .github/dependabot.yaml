@@ -24,13 +24,19 @@ updates:
           - vscode-languageserver
     ignore:
       - dependency-name: '*'
-        update-types: ['version-update:semver-patch']
+        update-types:
+          - version-update:semver-patch
+      - dependency-name: '@types/node'
       - dependency-name: '@types/vscode'
     schedule:
       interval: weekly
 
   - package-ecosystem: cargo
     directory: /
+    ignore:
+      - dependency-name: '*'
+        update-types:
+          - version-update:semver-patch
     schedule:
       interval: weekly
 
