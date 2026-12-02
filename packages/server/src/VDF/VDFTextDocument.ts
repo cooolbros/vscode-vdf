@@ -12,13 +12,13 @@ import { VDFIndentation, VDFNewLine, VDFRange, type VDFParserOptions } from "vdf
 import { VDFDocumentSymbols, type VDFDocumentSymbol } from "vdf-documentsymbols"
 import { getVDFDocumentSymbols } from "vdf-documentsymbols/getVDFDocumentSymbols"
 import { formatVDF, quote, type VDFFormatStringifyOptions } from "vdf-format"
-import { CompletionItemKind, InsertTextFormat, type CodeLens, type CodeLensParams, type Connection, type DocumentFormattingParams, type InlayHint, type WorkspaceEdit } from "vscode-languageserver"
+import { CompletionItemKind, InsertTextFormat, LinkedEditingRangeRequest, type CodeLens, type CodeLensParams, type Connection, type DocumentFormattingParams, type InlayHint, type LinkedEditingRangeParams, type LinkedEditingRanges, type WorkspaceEdit } from "vscode-languageserver"
 import type { VDFTextDocumentLike } from "../BaseDocument"
 import type { DefinitionType } from "../DefinitionTypes"
 import type { DiagnosticsContext } from "../DiagnosticFactory"
 import type { ColourInformationStringify, Decoration, DocumentLinkResolve, PartialDiagnosticCodeAction, TextDocumentContent, TextDocumentDiagnosticsParams, TextDocumentInit, VDFCompletionItem, VDFCompletionList, VDFCompletionParams, VDFRenameParams } from "../TextDocumentBase"
 import { TextDocumentBase } from "../TextDocumentBase"
-import { type TextDocument, type VDFLanguageServer } from "../VDFLanguageServer"
+import { type RegisterTextDocumentCapabilitiesParams, type TextDocument, type VDFLanguageServer } from "../VDFLanguageServer"
 import { VDFFileType, VDFWorkspace, type GlobalDefinitionReferences } from "../VDFWorkspace"
 import { initFormatter } from "../wasm/formatter"
 import { ClientSchemeSchema } from "./schemas/ClientSchemeSchema"
@@ -48,6 +48,7 @@ export interface VDFTextDocumentSchema {
 	getDocumentLinks(): Promise<DocumentLinkResolve[]>
 	getDocumentColor(): Promise<ColourInformationStringify[]>
 	onInlayHint(params: { range: VDFRange }): Promise<InlayHint[]>
+	onLinkedEditingRange(params: LinkedEditingRangeParams): Promise<LinkedEditingRanges | null>
 	completion: {
 		keys: Parameters<(typeof VDFTextDocument)["getCompletion"]>[2],
 		values: Parameters<(typeof VDFTextDocument)["getCompletion"]>[3],
@@ -69,6 +70,15 @@ type VDFTextDocumentSchemaResult = (
 )
 
 export class VDFTextDocument extends TextDocumentBase<Dependencies, Globals, VDFDocumentSymbols> {
+
+	public static registerTextDocumentCapabilities(this: void, { registerTextDocumentCapability }: RegisterTextDocumentCapabilitiesParams<VDFTextDocument>) {
+		registerTextDocumentCapability(LinkedEditingRangeRequest.type, {
+			registerParams: {},
+			onRequest: async (document, params) => {
+				return await document.onLinkedEditingRange(params)
+			},
+		})
+	}
 
 	public static async getCompletion(
 		document: VDFTextDocumentLike,
@@ -454,6 +464,11 @@ export class VDFTextDocument extends TextDocumentBase<Dependencies, Globals, VDF
 	public async onInlayHint(params: { range: VDFRange }): Promise<InlayHint[]> {
 		const { schema } = await firstValueFrom(this.schema$)
 		return await schema.onInlayHint(params)
+	}
+
+	public async onLinkedEditingRange(params: LinkedEditingRangeParams): Promise<LinkedEditingRanges | null> {
+		const { schema } = await firstValueFrom(this.schema$)
+		return await schema.onLinkedEditingRange(params)
 	}
 
 	protected async getRename(params: VDFRenameParams): Promise<WorkspaceEdit> {

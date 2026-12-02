@@ -76,6 +76,9 @@ export const GameSoundsManifestSchema = (document: VDFTextDocument) => {
 		onInlayHint: async (_params) => {
 			return []
 		},
+		onLinkedEditingRange: async (_params) => {
+			return null
+		},
 		completion: {
 			keys: async (params, path, _token) => {
 				switch (path.length) {

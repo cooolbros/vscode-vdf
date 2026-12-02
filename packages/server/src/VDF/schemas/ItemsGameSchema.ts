@@ -731,6 +731,9 @@ export const ItemsGameSchema = (document: VDFTextDocument) => {
 				})
 				.toArray()
 		},
+		onLinkedEditingRange: async (_params) => {
+			return null
+		},
 		completion: {
 			keys: async () => null,
 			values: async () => null,

@@ -76,6 +76,9 @@ export const LanguageTokensSchema = (document: VDFTextDocument) => {
 		onInlayHint: async (_params) => {
 			return []
 		},
+		onLinkedEditingRange: async (_params) => {
+			return null
+		},
 		completion: {
 			keys: async () => null,
 			values: async () => null,

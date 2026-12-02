@@ -489,6 +489,9 @@ export const ClientSchemeSchema = <T extends string>(entry: `resource/${T}scheme
 
 			return inlayHints
 		},
+		onLinkedEditingRange: async (_params) => {
+			return null
+		},
 		completion: {
 			keys: async (params, path, token) => {
 				switch (path.length) {

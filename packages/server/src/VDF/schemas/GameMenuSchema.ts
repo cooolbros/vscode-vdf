@@ -139,6 +139,9 @@ export const GameMenuSchema = (document: VDFTextDocument) => {
 				})
 				.toArray()
 		},
+		onLinkedEditingRange: async (_params) => {
+			return null
+		},
 		completion: {
 			keys: async (params, path, token) => {
 				switch (path.length) {

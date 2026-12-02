@@ -313,7 +313,7 @@ export class VDFLanguageServer extends AsyncDisposableBase {
 		this.documentCapabilities = {
 			hudanimations: HUDAnimationsTextDocument,
 			popfile: PopfileTextDocument,
-			// vdf: VDFTextDocument,
+			vdf: VDFTextDocument,
 			// vmt: VMTTextDocument,
 		}
 

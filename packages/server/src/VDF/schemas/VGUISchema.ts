@@ -1,8 +1,9 @@
 import { resolvePath } from "common/resolvePath"
+import { Uri } from "common/Uri"
 import { combineLatest, firstValueFrom, switchMap } from "rxjs"
 import type { VDFRange } from "vdf"
 import { VDFDocumentSymbols, type VDFText } from "vdf-documentsymbols"
-import { CompletionItemKind, DiagnosticSeverity, MarkupKind, TextEdit, type InlayHint } from "vscode-languageserver"
+import { CompletionItemKind, DiagnosticSeverity, MarkupKind, TextEdit, type InlayHint, type LinkedEditingRanges } from "vscode-languageserver"
 import { BaseDocument } from "../../BaseDocument"
 import { Collection, type Definition } from "../../DefinitionReferences"
 import { types, type DefinitionType } from "../../DefinitionTypes"
@@ -381,6 +382,21 @@ export const VGUISchema = (document: VDFTextDocument) => {
 					return inlayHints
 				}
 			)
+		},
+		onLinkedEditingRange: async (params) => {
+			const definitions = await firstValueFrom(document.definitions$)
+
+			for (const definition of definitions) {
+				for (const value of definition.value) {
+					if (Uri.equals(value.uri, document.uri) && value.nameToken != undefined && (value.keyToken.range.contains(params.position) || value.nameToken.range.contains(params.position))) {
+						return {
+							ranges: [value.keyToken.range, value.nameToken.range]
+						} satisfies LinkedEditingRanges
+					}
+				}
+			}
+
+			return null
 		},
 		completion: {
 			keys: async (params, path, token) => {
