@@ -5,6 +5,7 @@
     },
     "devDependencies": {
         "devalue": "^6.0.3",
+        "formatter": "workspace:*",
         "tsconfig": "workspace:*",
         "vdf": "workspace:*",
         "vdf-documentsymbols": "workspace:*",

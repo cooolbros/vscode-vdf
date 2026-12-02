@@ -493,6 +493,9 @@ importers:
       devalue:
         specifier: ^6.0.3
         version: 6.0.3
+      formatter:
+        specifier: workspace:*
+        version: link:../formatter
       tsconfig:
         specifier: workspace:*
         version: link:../tsconfig

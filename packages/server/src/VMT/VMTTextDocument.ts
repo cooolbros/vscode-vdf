@@ -183,7 +183,7 @@ export class VMTTextDocument extends TextDocumentBase<Dependencies, Globals, VDF
 				eol: "lf",
 				indentation: params.options.insertSpaces ? { Spaces: { tab_size: params.options.tabSize } } : "Tabs",
 				tabs: configuration.tabs,
-				quotes: configuration.quotes ? "all" : "auto",
+				quotes: configuration.quotes,
 				insertNewlineBeforeObjects: configuration.insertNewlineBeforeObjects,
 				insertOpenBraceOnNewLine: true,
 				insertFinalNewline: params.options.insertFinalNewline ?? true,
@@ -195,10 +195,14 @@ export class VMTTextDocument extends TextDocumentBase<Dependencies, Globals, VDF
 			return out
 		}
 		else {
+			if (configuration.quotes == "preserve") {
+				throw new Error(`Cannot use "vscode-vdf.vmt.format.quotes": "preserve" without "vscode-vdf.useExperimentalWASMFormatter": true`)
+			}
+
 			const options: VDFFormatStringifyOptions = {
 				indentation: params.options.insertSpaces ? VDFIndentation.Spaces : VDFIndentation.Tabs,
 				insertNewlineBeforeObjects: configuration.insertNewlineBeforeObjects,
-				quotes: configuration.quotes,
+				quotes: configuration.quotes == "all",
 				tabSize: params.options.tabSize,
 				tabs: configuration.tabs,
 				newLine: VDFNewLine.LF,

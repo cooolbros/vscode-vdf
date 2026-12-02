@@ -249,9 +249,19 @@
                         "default": true
                     },
                     "vscode-vdf.popfile.format.quotes": {
-                        "type": "boolean",
+                        "type": "string",
                         "description": "Whether to surround tokens with double quotes when formatting.",
-                        "default": false
+                        "enum": [
+                            "all",
+                            "auto",
+                            "preserve"
+                        ],
+                        "enumDescriptions": [
+                            "Double quote all tokens",
+                            "Double quote only required tokens",
+                            "Preserve existing double quotes"
+                        ],
+                        "default": "auto"
                     },
                     "vscode-vdf.popfile.format.tabs": {
                         "type": "number",
@@ -375,9 +385,19 @@
                         "default": false
                     },
                     "vscode-vdf.vdf.format.quotes": {
-                        "type": "boolean",
+                        "type": "string",
                         "description": "Whether to surround tokens with double quotes when formatting.",
-                        "default": true
+                        "enum": [
+                            "all",
+                            "auto",
+                            "preserve"
+                        ],
+                        "enumDescriptions": [
+                            "Double quote all tokens",
+                            "Double quote only required tokens",
+                            "Preserve existing double quotes"
+                        ],
+                        "default": "all"
                     },
                     "vscode-vdf.vdf.format.tabs": {
                         "type": "number",
@@ -400,9 +420,19 @@
                         "default": false
                     },
                     "vscode-vdf.vmt.format.quotes": {
-                        "type": "boolean",
+                        "type": "string",
                         "description": "Whether to surround tokens with double quotes when formatting.",
-                        "default": true
+                        "enum": [
+                            "all",
+                            "auto",
+                            "preserve"
+                        ],
+                        "enumDescriptions": [
+                            "Double quote all tokens",
+                            "Double quote only required tokens",
+                            "Preserve existing double quotes"
+                        ],
+                        "default": "all"
                     },
                     "vscode-vdf.vmt.format.tabs": {
                         "type": "number",

@@ -1,9 +1,10 @@
+import type { Quotes } from "formatter"
 import { z } from "zod"
 
-const VDFLanguageConfigurationSchema = ({ insertNewlineBeforeObjects, quotes, tabs }: { insertNewlineBeforeObjects: boolean, quotes: boolean, tabs: number }) => z.object({
+const VDFLanguageConfigurationSchema = ({ insertNewlineBeforeObjects, quotes, tabs }: { insertNewlineBeforeObjects: boolean, quotes: Quotes, tabs: number }) => z.object({
 	format: z.object({
 		insertNewlineBeforeObjects: z.boolean().default(insertNewlineBeforeObjects),
-		quotes: z.boolean().default(quotes),
+		quotes: z.union([z.boolean().transform((arg) => arg ? "all" : "auto"), z.enum(["all", "auto", "preserve"])]).default(quotes),
 		tabs: z.number().min(-1).default(tabs),
 	}).default(<any>{}),
 	suggest: z.object({
@@ -24,7 +25,7 @@ export const VSCodeVDFConfigurationSchema = z.object({
 			enable: z.boolean().default(true)
 		}).default(<any>{})
 	}).default(<any>{}),
-	popfile: VDFLanguageConfigurationSchema({ insertNewlineBeforeObjects: true, quotes: false, tabs: 0 }).extend({
+	popfile: VDFLanguageConfigurationSchema({ insertNewlineBeforeObjects: true, quotes: "auto", tabs: 0 }).extend({
 		diagnostics: z.object({
 			strict: z.boolean().default(true)
 		}).default(<any>{}),
@@ -74,8 +75,8 @@ export const VSCodeVDFConfigurationSchema = z.object({
 			}).default(<any>{})
 		}).default(<any>{})
 	}),
-	vdf: VDFLanguageConfigurationSchema({ insertNewlineBeforeObjects: false, quotes: true, tabs: 1 }).default(<any>{}),
-	vmt: VDFLanguageConfigurationSchema({ insertNewlineBeforeObjects: false, quotes: true, tabs: 1 }).default(<any>{}),
+	vdf: VDFLanguageConfigurationSchema({ insertNewlineBeforeObjects: false, quotes: "all", tabs: 1 }).default(<any>{}),
+	vmt: VDFLanguageConfigurationSchema({ insertNewlineBeforeObjects: false, quotes: "all", tabs: 1 }).default(<any>{}),
 	useExperimentalWASMFormatter: z.boolean().default(false),
 })
 
