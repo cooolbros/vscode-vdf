@@ -18,7 +18,7 @@ import { VDFIndentation, VDFNewLine, VDFRange } from "vdf"
 import { VDFDocumentSymbols, type VDFDocumentSymbol, type VDFText } from "vdf-documentsymbols"
 import { getVDFDocumentSymbols } from "vdf-documentsymbols/getVDFDocumentSymbols"
 import { formatVDF, quote, type VDFFormatStringifyOptions } from "vdf-format"
-import { CompletionItemKind, DiagnosticSeverity, FoldingRange, FoldingRangeKind, FoldingRangeRequest, InlayHintKind, InsertTextFormat, MarkupKind, SignatureHelpRequest, TextEdit, type CodeLens, type CodeLensParams, type CompletionItem, type CompletionList, type CompletionParams, type Connection, type DefinitionLink, type DefinitionParams, type DocumentFormattingParams, type FoldingRangeParams, type Hover, type HoverParams, type InlayHint, type Location, type PrepareRenameParams, type PrepareRenamePlaceholder, type ReferenceParams, type RenameParams, type SignatureHelp, type SignatureHelpParams, type WorkspaceEdit } from "vscode-languageserver"
+import { CompletionItemKind, DiagnosticSeverity, DiagnosticTag, FoldingRange, FoldingRangeKind, FoldingRangeRequest, InlayHintKind, InsertTextFormat, MarkupKind, SignatureHelpRequest, TextEdit, type CodeLens, type CodeLensParams, type CompletionItem, type CompletionList, type CompletionParams, type Connection, type DefinitionLink, type DefinitionParams, type DocumentFormattingParams, type FoldingRangeParams, type Hover, type HoverParams, type InlayHint, type Location, type PrepareRenameParams, type PrepareRenamePlaceholder, type ReferenceParams, type RenameParams, type SignatureHelp, type SignatureHelpParams, type WorkspaceEdit } from "vscode-languageserver"
 import { BaseDocument } from "../BaseDocument"
 import { Collection, type Definition, type Definitions } from "../DefinitionReferences"
 import { types, type DefinitionType } from "../DefinitionTypes"
@@ -1230,8 +1230,26 @@ export class PopfileTextDocument extends TextDocumentBase<Dependencies, Globals,
 
 		// #endregion
 
+		const validateCheckpoint: Validate<VDFDocumentSymbol, PopfileTextDocumentDiagnosticsContext> = (_name, value, _path, diagnostics, _context) => {
+			diagnostics.push({
+				range: value.range,
+				severity: DiagnosticSeverity.Hint,
+				code: "checkpoint",
+				message: "Unreachable code detected.",
+				tags: [DiagnosticTag.Unnecessary],
+				data: {
+					fix: ({ createDocumentWorkspaceEdit }) => {
+						return {
+							title: "Remove Checkpoint",
+							edit: createDocumentWorkspaceEdit(TextEdit.del(value.range))
+						}
+					}
+				}
+			})
+		}
+
 		const validateWave = d.documentSymbols({
-			"Checkpoint": d.string(d.set(values.checkpoint)),
+			"Checkpoint": d.sequence(d.string(d.set(values.checkpoint)), validateCheckpoint),
 			"Description": d.string(),
 			"DoneOutput": validateOutput,
 			"InitWaveOutput": validateOutput,
