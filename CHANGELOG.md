@@ -1,5 +1,15 @@
 # Change Log
 
+## [6.2.0]
+ - Experimental WASM formatter:
+   - VDF:
+     - Add support for `vscode-vdf.*.format.quotes` `"preserve"`
+     - Fix not reading double conditional
+     - Fix not inserting newline after object when using `vscode-vdf.*.format.insertNewlineBeforeObjects`
+   - HUD Animations:
+     - Fix syntax error caused by conditional or comment before open brace
+     - Fix float parsing
+
 ## [6.1.0]
  - Add experimental WASM formatter which can be enabled by setting `vscode-vdf.useExperimentalWASMFormatter` to `true`
  - [Popfile] Add TFBot sapper server crash diagnostic
