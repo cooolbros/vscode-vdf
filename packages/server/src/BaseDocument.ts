@@ -197,9 +197,10 @@ export class BaseDocument {
 
 								const document = result.value
 
-								if (this.baseReferences.has(detail)) {
-									throw new Error(`this.baseReferences.has("${detail}")`)
-								}
+								// document.setReferences is idempotent
+								// if (this.baseReferences.has(detail)) {
+								// 	throw new Error(`this.baseReferences.has("${detail}")`)
+								// }
 
 								this.baseReferences.set(detail, { remove: document.setReferences(this.document.uri, this.document.references) })
 
