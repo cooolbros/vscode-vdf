@@ -1,5 +1,10 @@
 # Change Log
 
+## [6.3.0]
+ - [VGUI] Add document linked editing provider for `fieldName`
+ - [Popfile] Add `Checkpoint` unreachable diagnostic
+ - [Experimental WASM formatter] Add support for parsing multiline values
+
 ## [6.2.0]
  - Experimental WASM formatter:
    - VDF:
