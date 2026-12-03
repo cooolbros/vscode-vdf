@@ -5,7 +5,7 @@ import type { RefCountAsyncDisposableFactory } from "common/RefCountAsyncDisposa
 import { resolvePath } from "common/resolvePath"
 import type { Uri } from "common/Uri"
 import type { VSCodeVDFConfiguration } from "common/VSCodeVDFConfiguration"
-import { VDFFormat, type VDFConfig } from "formatter"
+import { VDFFormat, type VDFFormatConfig, type VDFParseConfig } from "formatter"
 import { defer, firstValueFrom, map, of, switchMap, type Observable } from "rxjs"
 import { VDFIndentation, VDFNewLine, type VDFRange } from "vdf"
 import { VDFDocumentSymbols, type VDFText } from "vdf-documentsymbols"
@@ -179,7 +179,11 @@ export class VMTTextDocument extends TextDocumentBase<Dependencies, Globals, VDF
 		if (documentFormattingConfiguration.useExperimentalWASMFormatter) {
 			await initFormatter()
 
-			const config: VDFConfig = {
+			const parseConfig: VDFParseConfig = {
+				multilineValues: "none"
+			}
+
+			const formatConfig: VDFFormatConfig = {
 				eol: "lf",
 				indentation: params.options.insertSpaces ? { Spaces: { tab_size: params.options.tabSize } } : "Tabs",
 				tabs: configuration.tabs,
@@ -190,7 +194,7 @@ export class VMTTextDocument extends TextDocumentBase<Dependencies, Globals, VDF
 			}
 
 			const t0 = performance.now()
-			const out = VDFFormat(this.getText(), config)
+			const out = VDFFormat(this.getText(), parseConfig, formatConfig)
 			console.log(`VDFFormat: ${performance.now() - t0} ms`)
 			return out
 		}

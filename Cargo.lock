@@ -827,7 +827,7 @@ dependencies = [
 [[package]]
 name = "hudpack"
 version = "0.1.0"
-source = "git+https://github.com/cooolbros/HUDPack#ebbe8f8d7b610cfb4955715a6ac908d22cb99c35"
+source = "git+https://github.com/cooolbros/HUDPack#593254392e0352e56ff5cfea7efaf6a50b1d8b0d"
 dependencies = [
  "derive_more",
  "enum_common_fields",

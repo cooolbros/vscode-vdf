@@ -13,15 +13,16 @@ macro_rules! console_log {
 }
 
 #[wasm_bindgen(js_name = "VDFFormat")]
-pub fn vdf_format(text: String, config: Ts<vdf::Config>) -> Result<String, JsError> {
-    let config = config.to_rust()?;
-    console_log!("{:#?}", config);
-    Ok(vdf::format(text, config)?)
+pub fn vdf_format(text: String, parse_config: Ts<vdf::ParseConfig>, format_config: Ts<vdf::FormatConfig>) -> Result<String, JsError> {
+    let parse_config = parse_config.to_rust()?;
+    let format_config = format_config.to_rust()?;
+    console_log!("{:#?}", format_config);
+    Ok(vdf::format(text, parse_config, format_config)?)
 }
 
 #[wasm_bindgen(js_name = "HUDAnimationsFormat")]
-pub fn hudanimations_format(text: String, config: Ts<hudanimations::Config>) -> Result<String, JsError> {
-    let config = config.to_rust()?;
-    console_log!("{:#?}", config);
-    Ok(hudanimations::format(text, config)?)
+pub fn hudanimations_format(text: String, format_config: Ts<hudanimations::FormatConfig>) -> Result<String, JsError> {
+    let format_config = format_config.to_rust()?;
+    console_log!("{:#?}", format_config);
+    Ok(hudanimations::format(text, format_config)?)
 }

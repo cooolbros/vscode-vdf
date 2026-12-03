@@ -6,7 +6,7 @@ import { shareReplayUntilDisposed } from "common/operators/shareReplayUntilDispo
 import type { RefCountAsyncDisposableFactory } from "common/RefCountAsyncDisposableFactory"
 import { Uri } from "common/Uri"
 import type { VSCodeVDFConfiguration } from "common/VSCodeVDFConfiguration"
-import { VDFFormat, type VDFConfig } from "formatter"
+import { VDFFormat, type VDFFormatConfig, type VDFParseConfig } from "formatter"
 import { combineLatest, defer, firstValueFrom, identity, map, Observable, of } from "rxjs"
 import { VDFIndentation, VDFNewLine, VDFRange, type VDFParserOptions } from "vdf"
 import { VDFDocumentSymbols, type VDFDocumentSymbol } from "vdf-documentsymbols"
@@ -414,7 +414,13 @@ export class VDFTextDocument extends TextDocumentBase<Dependencies, Globals, VDF
 		if (documentFormattingConfiguration.useExperimentalWASMFormatter) {
 			await initFormatter()
 
-			const config: VDFConfig = {
+			const parseConfig: VDFParseConfig = {
+				multilineValues: typeof this.VDFParserOptions.multilineStrings == "boolean"
+					? this.VDFParserOptions.multilineStrings ? "all" : "none"
+					: { keys: [...this.VDFParserOptions.multilineStrings] }
+			}
+
+			const formatConfig: VDFFormatConfig = {
 				eol: "lf",
 				indentation: params.options.insertSpaces ? { Spaces: { tab_size: params.options.tabSize } } : "Tabs",
 				tabs: configuration.tabs,
@@ -425,7 +431,7 @@ export class VDFTextDocument extends TextDocumentBase<Dependencies, Globals, VDF
 			}
 
 			const t0 = performance.now()
-			const out = VDFFormat(this.getText(), config)
+			const out = VDFFormat(this.getText(), parseConfig, formatConfig)
 			console.log(`VDFFormat: ${performance.now() - t0} ms`)
 			return out
 		}

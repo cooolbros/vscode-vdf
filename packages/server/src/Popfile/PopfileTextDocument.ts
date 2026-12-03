@@ -11,7 +11,7 @@ import { resolvePath } from "common/resolvePath"
 import { removeSoundChars } from "common/soundChars"
 import { Uri } from "common/Uri"
 import { type VSCodeVDFConfiguration } from "common/VSCodeVDFConfiguration"
-import { VDFFormat, type VDFConfig } from "formatter"
+import { VDFFormat, type VDFFormatConfig, type VDFParseConfig } from "formatter"
 import { posix } from "path"
 import { combineLatest, connectable, defer, finalize, firstValueFrom, map, Observable, of, ReplaySubject, share, switchMap, type Connectable } from "rxjs"
 import { VDFIndentation, VDFNewLine, VDFRange } from "vdf"
@@ -1535,7 +1535,11 @@ export class PopfileTextDocument extends TextDocumentBase<Dependencies, Globals,
 		if (documentFormattingConfiguration.useExperimentalWASMFormatter) {
 			await initFormatter()
 
-			const config: VDFConfig = {
+			const parseConfig: VDFParseConfig = {
+				multilineValues: { keys: [...PopfileTextDocument.VDFParserOptions.multilineStrings] }
+			}
+
+			const formatConfig: VDFFormatConfig = {
 				eol: "lf",
 				indentation: params.options.insertSpaces ? { Spaces: { tab_size: params.options.tabSize } } : "Tabs",
 				tabs: configuration.tabs,
@@ -1546,7 +1550,7 @@ export class PopfileTextDocument extends TextDocumentBase<Dependencies, Globals,
 			}
 
 			const t0 = performance.now()
-			const out = VDFFormat(this.getText(), config)
+			const out = VDFFormat(this.getText(), parseConfig, formatConfig)
 			console.log(`VDFFormat: ${performance.now() - t0} ms`)
 			return out
 		}

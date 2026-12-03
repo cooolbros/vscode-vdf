@@ -7,7 +7,7 @@ import type { RefCountAsyncDisposableFactory } from "common/RefCountAsyncDisposa
 import { resolvePath } from "common/resolvePath"
 import { Uri } from "common/Uri"
 import type { VSCodeVDFConfiguration } from "common/VSCodeVDFConfiguration"
-import { HUDAnimationsFormat, type HUDAnimationsConfig } from "formatter"
+import { HUDAnimationsFormat, type HUDAnimationsFormatConfig } from "formatter"
 import { getHUDAnimationsDocumentSymbols, HUDAnimationsDocumentSymbols, HUDAnimationStatementType } from "hudanimations-documentsymbols"
 import { formatHUDAnimations, type HUDAnimationsFormatStringifyOptions } from "hudanimations-format"
 import { BehaviorSubject, combineLatest, defer, distinctUntilChanged, finalize, firstValueFrom, identity, map, Observable, of, ReplaySubject, share, switchMap } from "rxjs"
@@ -739,7 +739,7 @@ export class HUDAnimationsTextDocument extends TextDocumentBase<Dependencies, Gl
 		if (documentFormattingConfiguration.useExperimentalWASMFormatter) {
 			await initFormatter()
 
-			const config: HUDAnimationsConfig = {
+			const formatConfig: HUDAnimationsFormatConfig = {
 				eol: "lf",
 				indentation: params.options.insertSpaces ? { Spaces: { tab_size: params.options.tabSize } } : "Tabs",
 				tabs: configuration.tabs,
@@ -752,7 +752,7 @@ export class HUDAnimationsTextDocument extends TextDocumentBase<Dependencies, Gl
 			}
 
 			const t0 = performance.now()
-			const out = HUDAnimationsFormat(this.getText(), config)
+			const out = HUDAnimationsFormat(this.getText(), formatConfig)
 			console.log(`HUDAnimationsFormat: ${performance.now() - t0} ms`)
 			return out
 		}
