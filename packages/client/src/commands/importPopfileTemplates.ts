@@ -3,7 +3,7 @@ import { EntryType, type FileSystemMountPoint } from "common/FileSystemMountPoin
 import type { RefCountAsyncDisposableFactory } from "common/RefCountAsyncDisposableFactory"
 import { Uri } from "common/Uri"
 import { posix } from "path"
-import { combineLatest, EMPTY, firstValueFrom, map, of, type Observable } from "rxjs"
+import { combineLatest, firstValueFrom, map, NEVER, of, type Observable } from "rxjs"
 import type { RangeLike } from "vdf"
 import vscode from "vscode"
 import type { FileSystemWatcherFactory } from "../FileSystemWatcherFactory"
@@ -26,7 +26,7 @@ export function importPopfileTemplates(teamFortress2Folder$: Observable<Uri>, fi
 				of({ getText: (range?: RangeLike) => document.getText(VSCodeDocumentGetTextSchema.decode(range)) }),
 				fileSystem,
 				fileSystemWatcherFactory,
-				EMPTY
+				NEVER
 			)
 
 			const { robotTemplates, popfile: { documentSymbols, base, waveSchedule, templates, referencedTemplates } } = await firstValueFrom(combineLatest({

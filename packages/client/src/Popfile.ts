@@ -329,7 +329,8 @@ export abstract class PopfileBase extends AsyncDisposableBase {
 								map((event) => {
 									return { getText: (range?: RangeLike) => event.document.getText(VSCodeDocumentGetTextSchema.parse(range)) }
 								})
-							)
+							),
+							NEVER
 						),
 						this.fileSystem,
 						this.fileSystemWatcherFactory,
