@@ -146,9 +146,11 @@
 	}
 
 	async function copyImage() {
-		focus()
+		const t0 = performance.now()
 		const blob = await save()
+		focus()
 		await navigator.clipboard.write([new ClipboardItem({ [blob.type]: blob })])
+		console.log(`[Copy image] ${performance.now() - t0} ms`)
 	}
 
 	async function save() {
