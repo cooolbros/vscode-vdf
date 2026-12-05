@@ -1,5 +1,9 @@
 # Change Log
 
+## [6.3.1]
+ - Fix "Copy image" context menu items slow performance
+ - [Popfile] Fix Import #base templates into current popfile command
+
 ## [6.3.0]
  - [VGUI] Add document linked editing provider for `fieldName`
  - [Popfile] Add `Checkpoint` unreachable diagnostic
