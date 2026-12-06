@@ -66,7 +66,9 @@ export class BaseDocument {
 	public combineLatestBaseDefinitions(getDefinitionReferences: (rest: VDFDocumentSymbol[]) => DefinitionReferences): OperatorFunction<VDFDocumentSymbols, TextDocumentContent<VDFDocumentSymbols>> {
 		return (source$) => {
 			const documentSelector = (uri: Uri, detail: string, ambient: boolean): Observable<BaseResult<VDFTextDocumentBaseLike>> => {
-				return usingAsync(async () => await this.document.documents.get(uri)).pipe(
+				const query = new URLSearchParams(uri.query)
+				query.set("language", this.document.languageId)
+				return usingAsync(async () => await this.document.documents.get(uri.with({ query: query.toString() }))).pipe(
 					switchMap((document) => {
 						// concat(..., NEVER) is not needed because we are inside a switchMap
 						// which will not complete and usingAsync doesn't complete
