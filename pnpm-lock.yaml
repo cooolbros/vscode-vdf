@@ -177,8 +177,8 @@ catalogs:
       specifier: ^1.57.5
       version: 1.57.5
     svelte:
-      specifier: ^5.59.1
-      version: 5.59.1
+      specifier: ^5.60.2
+      version: 5.60.2
     vite:
       specifier: ^8.4.0
       version: 8.4.0
@@ -405,7 +405,7 @@ importers:
     devDependencies:
       '@sveltejs/vite-plugin-svelte':
         specifier: 'catalog:'
-        version: 7.3.1(svelte@5.59.1)(vite@8.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.8.2))
+        version: 7.3.1(svelte@5.60.2)(vite@8.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.8.2))
       '@tsconfig/svelte':
         specifier: 'catalog:'
         version: 5.0.8
@@ -420,7 +420,7 @@ importers:
         version: link:../../packages/common
       svelte:
         specifier: 'catalog:'
-        version: 5.59.1
+        version: 5.60.2
       vite:
         specifier: 'catalog:'
         version: 8.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.8.2)
@@ -432,7 +432,7 @@ importers:
     devDependencies:
       '@sveltejs/vite-plugin-svelte':
         specifier: 'catalog:'
-        version: 7.3.1(svelte@5.59.1)(vite@8.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.8.2))
+        version: 7.3.1(svelte@5.60.2)(vite@8.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.8.2))
       '@tsconfig/svelte':
         specifier: 'catalog:'
         version: 5.0.8
@@ -450,7 +450,7 @@ importers:
         version: link:../../packages/common
       svelte:
         specifier: 'catalog:'
-        version: 5.59.1
+        version: 5.60.2
       tsconfig:
         specifier: workspace:*
         version: link:../../packages/tsconfig
@@ -3090,11 +3090,12 @@ packages:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
 
-  devalue@5.9.4:
-    resolution: {integrity: sha512-sPAT4pztbu6586/hrhOnMKS17IJrvg12mXiSPSS3W5qDeN2RGgvZ0diZCm31dBbnevfVmujNO3IM2wrS4Y2Rhg==}
-
   devalue@6.0.3:
     resolution: {integrity: sha512-3woMEITftG1wKeO/4d/QXH1DVKctTSZg3jNGPpjp9hNr5Hos8MCFF5McTML5ZtgKDObm2R591B0spRp2IVernA==}
+    engines: {node: '>=18'}
+
+  devalue@6.0.4:
+    resolution: {integrity: sha512-8L3d5HaKt6/wnWKRtwmJu7qrLM6YiGb6mxktIFfgjQzQzIAR5vAZdHioZv/252Pp4SN/xu47oxe7RlwoZzWTTA==}
     engines: {node: '>=18'}
 
   devlop@1.1.0:
@@ -4896,8 +4897,8 @@ packages:
     resolution: {integrity: sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==}
     engines: {node: '>= 0.4'}
 
-  svelte@5.59.1:
-    resolution: {integrity: sha512-ADG20W/jYSQut/79AavRRfbXQYebFKMVWT/xAbjVVZfZA4XzIoFfcpanEfYTyN+uWQUaPP+nstFx4qVKwEVnQQ==}
+  svelte@5.60.2:
+    resolution: {integrity: sha512-AlsscDbX17QNh1MV4ZO/7a8XpjDrWTDX8Wv3QjHzFATvC7NL+z/PRvu0poBAkVZe8dvpvieGBqcJio7aopkh0A==}
     engines: {node: '>=18'}
 
   system-architecture@0.1.0:
@@ -6512,12 +6513,12 @@ snapshots:
     dependencies:
       acorn: 8.19.0
 
-  '@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.59.1)(vite@8.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.8.2))':
+  '@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.60.2)(vite@8.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.8.2))':
     dependencies:
       deepmerge: 4.3.1
       magic-string: 1.4.5
       obug: 2.2.1
-      svelte: 5.59.1
+      svelte: 5.60.2
       vite: 8.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.8.2)
       vitefu: 1.1.4(vite@8.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.8.2))
 
@@ -7485,9 +7486,9 @@ snapshots:
 
   detect-libc@2.1.2: {}
 
-  devalue@5.9.4: {}
-
   devalue@6.0.3: {}
+
+  devalue@6.0.4: {}
 
   devlop@1.1.0:
     dependencies:
@@ -9796,7 +9797,7 @@ snapshots:
 
   supports-preserve-symlinks-flag@1.0.0: {}
 
-  svelte@5.59.1:
+  svelte@5.60.2:
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@jridgewell/sourcemap-codec': 1.6.0
@@ -9806,7 +9807,7 @@ snapshots:
       aria-query: 5.3.1
       axobject-query: 4.1.0
       clsx: 2.1.1
-      devalue: 5.9.4
+      devalue: 6.0.4
       esm-env: 1.2.1
       esrap: 2.4.2
       is-reference: 3.0.3
