@@ -676,7 +676,7 @@ export abstract class TextDocumentBase<
 		return await firstValueFrom(this.codeLens$.pipe(switchAll()))
 	}
 
-	public abstract onDocumentFormatting(params: DocumentFormattingParams): Promise<string>
+	public abstract onDocumentFormatting(params: DocumentFormattingParams): Promise<string | null>
 
 	public async onDocumentLinks() {
 		if (this.documentLinks?.version != this.version) {

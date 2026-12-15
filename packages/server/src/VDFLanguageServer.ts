@@ -688,6 +688,9 @@ export class VDFLanguageServer extends AsyncDisposableBase {
 		connection.onDocumentFormatting(async (params) => {
 			await using document = await this.documents.get(new Uri(params.textDocument.uri))
 			const newText = await document.onDocumentFormatting(params)
+			if (newText == null) {
+				return null
+			}
 
 			const MAX_VALUE = ((2 ** 31) - 1)
 

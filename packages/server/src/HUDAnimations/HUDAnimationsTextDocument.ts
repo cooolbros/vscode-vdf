@@ -732,7 +732,7 @@ export class HUDAnimationsTextDocument extends TextDocumentBase<Dependencies, Gl
 		return await super.onCodeLens(params)
 	}
 
-	public async onDocumentFormatting(params: DocumentFormattingParams): Promise<string> {
+	public async onDocumentFormatting(params: DocumentFormattingParams): Promise<string | null> {
 		const documentFormattingConfiguration = (await firstValueFrom(this.documentConfiguration$))
 		const configuration = documentFormattingConfiguration.hudanimations.format
 
@@ -752,9 +752,9 @@ export class HUDAnimationsTextDocument extends TextDocumentBase<Dependencies, Gl
 			}
 
 			const t0 = performance.now()
-			const out = HUDAnimationsFormat(this.getText(), formatConfig)
+			const out = HUDAnimationsFormat(this.uri.basename(), this.getText(), formatConfig)
 			console.log(`HUDAnimationsFormat: ${performance.now() - t0} ms`)
-			return out
+			return out ?? null
 		}
 		else {
 			const options: HUDAnimationsFormatStringifyOptions = {

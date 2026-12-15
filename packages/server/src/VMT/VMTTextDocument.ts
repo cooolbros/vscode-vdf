@@ -172,7 +172,7 @@ export class VMTTextDocument extends TextDocumentBase<Dependencies, Globals, VDF
 		this.connect()
 	}
 
-	public async onDocumentFormatting(params: DocumentFormattingParams): Promise<string> {
+	public async onDocumentFormatting(params: DocumentFormattingParams): Promise<string | null> {
 		const documentFormattingConfiguration = await firstValueFrom(this.documentConfiguration$)
 		const configuration = documentFormattingConfiguration.vdf.format
 
@@ -194,9 +194,9 @@ export class VMTTextDocument extends TextDocumentBase<Dependencies, Globals, VDF
 			}
 
 			const t0 = performance.now()
-			const out = VDFFormat(this.getText(), parseConfig, formatConfig)
+			const out = VDFFormat(this.uri.basename(), this.getText(), parseConfig, formatConfig)
 			console.log(`VDFFormat: ${performance.now() - t0} ms`)
-			return out
+			return out ?? null
 		}
 		else {
 			if (configuration.quotes == "preserve") {
