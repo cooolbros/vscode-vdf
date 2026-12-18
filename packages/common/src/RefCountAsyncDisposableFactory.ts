@@ -32,6 +32,8 @@ export class RefCountAsyncDisposableFactory<TKey, TValue extends AsyncDisposable
 			value: factory(key, this)
 		}))
 
+		value.count++
+
 		const target = await value.value
 
 		const id = RefCountAsyncDisposableFactory.id++
@@ -71,7 +73,6 @@ export class RefCountAsyncDisposableFactory<TKey, TValue extends AsyncDisposable
 		this.registry.register(proxy, held)
 		this.set.add(id)
 
-		value.count++
 		return <any>proxy
 	}
 }
