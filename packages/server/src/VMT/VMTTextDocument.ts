@@ -308,7 +308,7 @@ export class VMTTextDocument extends TextDocumentBase<Dependencies, Globals, VDF
 			async (params, path, key, token) => {
 				key = key.toLowerCase()
 				if (key == "#base") {
-					return await this.base.completionBaseValues(params)
+					return await this.base.completionBaseValues(params, token)
 				}
 
 				// Static
