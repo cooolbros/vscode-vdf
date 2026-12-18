@@ -365,9 +365,8 @@ export class BaseDocument {
 								break
 							}
 							case BaseResultType.Error: {
-								const diagnostic = result.errors.flatMap((error) => this.getBaseErrorDiagnostics(error))
-								for (const { index, value } of values) {
-									diagnostics[index] = diagnostic.map((rest) => ({
+								for (const { index, value, documentSymbolRange } of values) {
+									diagnostics[index] = result.errors.flatMap((error) => this.getBaseErrorDiagnostics(error, documentSymbolRange)).map((rest) => ({
 										range: value.range,
 										...rest
 									}))
@@ -388,7 +387,7 @@ export class BaseDocument {
 		}
 	}
 
-	private getBaseErrorDiagnostics(error: BaseError, documentSymbol?: VDFDocumentSymbol): Omit<DiagnosticCodeAction, "range">[] {
+	private getBaseErrorDiagnostics(error: BaseError, documentSymbolRange?: VDFRange): Omit<DiagnosticCodeAction, "range">[] {
 		switch (error.type) {
 			case BaseErrorType.Self:
 				return [{
@@ -396,12 +395,12 @@ export class BaseDocument {
 					code: "base-self-reference",
 					source: "vdf",
 					message: `#base directive '${error.detail}' #bases itself.`,
-					...(documentSymbol != undefined && {
+					...(documentSymbolRange != undefined && {
 						data: {
 							fix: ({ createDocumentWorkspaceEdit }) => {
 								return {
 									title: "Remove self #base",
-									edit: createDocumentWorkspaceEdit(TextEdit.del(documentSymbol.range))
+									edit: createDocumentWorkspaceEdit(TextEdit.del(documentSymbolRange))
 								}
 							}
 						}
@@ -413,12 +412,12 @@ export class BaseDocument {
 					code: "base-directory",
 					source: "vdf",
 					message: `#base directive '${error.detail}' #bases a directory.`,
-					...(documentSymbol != undefined && {
+					...(documentSymbolRange != undefined && {
 						data: {
 							fix: ({ createDocumentWorkspaceEdit }) => {
 								return {
 									title: "Remove directory #base",
-									edit: createDocumentWorkspaceEdit(TextEdit.del(documentSymbol.range))
+									edit: createDocumentWorkspaceEdit(TextEdit.del(documentSymbolRange))
 								}
 							},
 						}
@@ -430,12 +429,12 @@ export class BaseDocument {
 					code: `base-${error.language.id}`,
 					source: "vdf",
 					message: `#base directive '${error.detail}' #bases a ${error.language.name} file.`,
-					...(documentSymbol != undefined && {
+					...(documentSymbolRange != undefined && {
 						data: {
 							fix: ({ createDocumentWorkspaceEdit }) => {
 								return {
 									title: `Remove ${error.language.name} #base`,
-									edit: createDocumentWorkspaceEdit(TextEdit.del(documentSymbol.range))
+									edit: createDocumentWorkspaceEdit(TextEdit.del(documentSymbolRange))
 								}
 							},
 						}
@@ -454,12 +453,12 @@ export class BaseDocument {
 						},
 						message: `#base -> "${error.stack[(index + 1) % error.stack.length].path}"`
 					})),
-					...(documentSymbol != undefined && {
+					...(documentSymbolRange != undefined && {
 						data: {
 							fix: ({ createDocumentWorkspaceEdit }) => {
 								return {
 									title: "Remove cyclic #base",
-									edit: createDocumentWorkspaceEdit(TextEdit.del(documentSymbol.range))
+									edit: createDocumentWorkspaceEdit(TextEdit.del(documentSymbolRange))
 								}
 							},
 						}
