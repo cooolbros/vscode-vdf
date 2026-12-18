@@ -315,6 +315,7 @@ export class VDFTokeniser {
 					this.index = index
 					this.line = line
 					this.character = character
+					this.peeked = null
 					return null
 				}
 			}
