@@ -137,14 +137,14 @@ export class VDF {
 			for (const key in obj) {
 				for (const value of Array.isArray(obj[key]) ? obj[key] : [obj[key]]) {
 					str += `${getIndentation(level)}"${key}"`
-					if (typeof value == "string") {
-						str += `${getWhitespace(longestKeyLength, key.length)}"${value}"${eol}`
-					}
-					else {
+					if (typeof value == "object") {
 						str += eol
 						str += `${getIndentation(level)}{${eol}`
 						str += stringify(value, level + 1)
 						str += `${getIndentation(level)}}${eol}`
+					}
+					else {
+						str += `${getWhitespace(longestKeyLength, key.length)}"${value}"${eol}`
 					}
 				}
 			}
