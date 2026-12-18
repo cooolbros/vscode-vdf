@@ -384,7 +384,7 @@ export class VDFWorkspace extends AsyncDisposableBase {
 		}
 
 		// Chat Scheme
-		const chatscheme = "resource/sourcescheme.res"
+		const chatscheme = "resource/chatscheme.res"
 		this.chatSchemeFiles$ = files(chatscheme).pipe(
 			map((paths) => new Set(paths.map((path) => path.toLowerCase()))),
 			shareReplayUntilDisposed(this.dispose$),
