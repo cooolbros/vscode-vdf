@@ -302,7 +302,7 @@ export class VDFTextDocument extends TextDocumentBase<Dependencies, Globals, VDF
 				if (path == "resource/gamemenu.res") {
 					return new Set(["command"])
 				}
-				else if (/(tf|chat)_.*?\.txt/.test(init.uri.basename())) {
+				else if (/^(tf|chat)_.*?\.txt$/.test(init.uri.basename())) {
 					return true
 				}
 				else {
