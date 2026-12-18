@@ -18,7 +18,7 @@ export class VDF {
 
 		const parse = (obj: boolean) => {
 
-			const keyValues: KeyValues = {}
+			const keyValues: KeyValues = Object.create(null)
 
 			const terminator = obj
 				? VDFTokenType.ClosingBrace
