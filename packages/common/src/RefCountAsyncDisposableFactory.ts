@@ -70,7 +70,7 @@ export class RefCountAsyncDisposableFactory<TKey, TValue extends AsyncDisposable
 			}
 		})
 
-		this.registry.register(proxy, held)
+		this.registry.register(proxy, held, proxy)
 		this.set.add(id)
 
 		return <any>proxy
