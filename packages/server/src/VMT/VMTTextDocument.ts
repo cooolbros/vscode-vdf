@@ -134,7 +134,8 @@ export class VMTTextDocument extends TextDocumentBase<Dependencies, Globals, VDF
 		const getDiagnostics = d.header(
 			(name, value, path, diagnostics, context) => {
 				value.children!.forAll((documentSymbol, path) => {
-					next(documentSymbol.key.text, documentSymbol, path, diagnostics, context)
+					const key = documentSymbol.key.text.toLowerCase()
+					next(key, documentSymbol, path, diagnostics, context)
 				}, [value])
 			}
 		)
