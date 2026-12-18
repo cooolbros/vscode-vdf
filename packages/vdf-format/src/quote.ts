@@ -6,7 +6,7 @@ export function quote(value: string): boolean {
 	}
 
 	const trimmed = value.trim()
-	const includes = trimmed.includes("{") || trimmed.includes("}")
+	const includes = trimmed.includes("\"") || trimmed.includes("{") || trimmed.includes("}")
 	const start = trimmed.startsWith("\"") || trimmed.startsWith("[") || trimmed.startsWith("//")
 	const end = trimmed.endsWith("\"")
 
