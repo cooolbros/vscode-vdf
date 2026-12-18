@@ -79,7 +79,7 @@ export class VDF {
 					case VDFTokenType.OpeningBrace:
 						throw new UnexpectedTokenError(`'{'`, ["key"], keyToken.range)
 					case VDFTokenType.ClosingBrace:
-						throw new UnexpectedTokenError(`'}'`, ["key", str], keyToken.range)
+						throw new UnexpectedTokenError(`'}'`, ["key"], keyToken.range)
 					case VDFTokenType.Conditional:
 						throw new UnexpectedTokenError(`'${keyToken.value}'`, ["key"], keyToken.range)
 				}
