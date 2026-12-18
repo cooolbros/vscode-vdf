@@ -84,7 +84,7 @@ export class VDF {
 						throw new UnexpectedTokenError(`'${keyToken.value}'`, ["key"], keyToken.range)
 				}
 
-				if (key in keyValues) {
+				if (Object.hasOwn(keyValues, key)) {
 					const existing = keyValues[key]
 					if (Array.isArray(existing)) {
 						existing.push(value)
