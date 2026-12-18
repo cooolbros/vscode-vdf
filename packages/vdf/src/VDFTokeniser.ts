@@ -199,7 +199,7 @@ export class VDFTokeniser {
 					type: VDFTokenType.String,
 					value: this.str.slice(start, end),
 					range: new VDFRange(exteriorStartPosition, exteriorEndPosition),
-					quoted: false,
+					quoted: true,
 					textRange: new VDFRange(startPosition, endPosition),
 				}
 				break
