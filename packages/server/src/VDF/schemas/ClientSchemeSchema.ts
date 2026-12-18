@@ -612,7 +612,7 @@ export const ClientSchemeSchema = <T extends string>(entry: `resource/${T}scheme
 										one: [
 											"font",
 											"name",
-											...Object.keys(VSCodeVDFConfigurationSchema.shape.popfile.shape.waveStatusPreview.def.innerType.shape.language.def.innerType.enum)
+											...Object.keys(VSCodeVDFConfigurationSchema.shape.popfile.def.innerType.def.shape.waveStatusPreview.def.innerType.shape.language.def.innerType.enum)
 										]
 									}
 								}

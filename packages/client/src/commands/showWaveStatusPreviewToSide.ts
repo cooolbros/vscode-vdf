@@ -143,7 +143,7 @@ export function showWaveStatusPreviewToSide(
 			filter((event) => event.affectsConfiguration("vscode-vdf.popfile.waveStatusPreview")),
 			map(() => null),
 			startWith(null),
-			map(() => VSCodeVDFConfigurationSchema.shape.popfile.shape.waveStatusPreview.parse(vscode.workspace.getConfiguration("vscode-vdf.popfile.waveStatusPreview"))),
+			map(() => VSCodeVDFConfigurationSchema.shape.popfile.def.innerType.def.shape.waveStatusPreview.parse(vscode.workspace.getConfiguration("vscode-vdf.popfile.waveStatusPreview"))),
 			shareReplayUntilDisposed(dispose$)
 		)
 
