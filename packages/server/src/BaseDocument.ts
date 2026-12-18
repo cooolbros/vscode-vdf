@@ -165,6 +165,7 @@ export class BaseDocument {
 							.values()
 							.map((documentSymbol) => documentSymbol.value?.text)
 							.filter((text) => text != undefined)
+							.map((text) => text.replaceAll(/[/\\]+/g, "/"))
 							.toArray(),
 						documentSymbols: documentSymbols,
 						version: this.document.version,
