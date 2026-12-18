@@ -74,7 +74,7 @@ export const VSCodeVDFConfigurationSchema = z.object({
 				enable: z.boolean().default(true)
 			}).default(<any>{})
 		}).default(<any>{})
-	}),
+	}).default(<any>{}),
 	vdf: VDFLanguageConfigurationSchema({ insertNewlineBeforeObjects: false, quotes: "all", tabs: 1 }).default(<any>{}),
 	vmt: VDFLanguageConfigurationSchema({ insertNewlineBeforeObjects: false, quotes: "all", tabs: 1 }).default(<any>{}),
 	useExperimentalWASMFormatter: z.boolean().default(false),
