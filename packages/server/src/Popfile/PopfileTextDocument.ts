@@ -1651,7 +1651,7 @@ export class PopfileTextDocument extends TextDocumentBase<Dependencies, Globals,
 					const red = ((colour >> 16) & 255) / 255
 					const green = ((colour >> 8) & 255) / 255
 					const blue = ((colour >> 0) & 255) / 255
-					const alpha = 255
+					const alpha = 1
 
 					documentColours.push({
 						range: documentSymbol.value.range,
