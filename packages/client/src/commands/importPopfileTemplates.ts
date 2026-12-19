@@ -114,7 +114,7 @@ export function importPopfileTemplates(teamFortress2Folder$: Observable<Uri>, fi
 						text = `${eol}${text}`
 					}
 					else {
-						position = waveSchedule.documentSymbol.range.start
+						position = waveSchedule.documentSymbol.childrenRange!.start.with({ character: waveSchedule.documentSymbol.childrenRange!.start.character + 1 })
 					}
 
 					edit.insert(
