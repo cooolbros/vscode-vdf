@@ -47,6 +47,37 @@ const reverse = function*<T>(values: T[]) {
 	}
 }
 
+export const checkCanonicalKey = (
+	name: string,
+	key: VDFText,
+	diagnostics: PartialDiagnosticCodeAction[],
+	edit?: { uri?(): Uri, range?(): VDFRange, newText?(name: string): string }
+) => {
+	// Skip check if key is transformed e.g. "tall_hidef" != "tall"
+	if (name.length == key.text.length && name != key.text) {
+		diagnostics.push({
+			range: key.range,
+			severity: DiagnosticSeverity.Information,
+			code: "key",
+			message: name,
+			data: {
+				fix: ({ params }) => {
+					const uri = edit?.uri?.() ?? params.textDocument.uri
+					return {
+						title: `Replace '${key.text}' with '${name}'`,
+						edit: {
+							changes: {
+								[uri.toString()]: [TextEdit.replace(edit?.range?.() ?? key.range, edit?.newText?.(name) ?? name)]
+							}
+						}
+					}
+				}
+			}
+		})
+	}
+}
+
+
 export function DiagnosticFactory<
 	TContext extends DiagnosticsContext<TDependencies, TGlobals, VDFDocumentSymbols>,
 	TDependencies,
@@ -127,35 +158,6 @@ export function DiagnosticFactory<
 		}
 	}
 
-	const checkCanonicalKey = (
-		name: string,
-		key: VDFText,
-		diagnostics: PartialDiagnosticCodeAction[],
-		edit?: { uri?(): Uri, range?(): VDFRange, newText?(name: string): string }
-	) => {
-		// Skip check if key is transformed e.g. "tall_hidef" != "tall"
-		if (name.length == key.text.length && name != key.text) {
-			diagnostics.push({
-				range: key.range,
-				severity: DiagnosticSeverity.Information,
-				code: "key",
-				message: name,
-				data: {
-					fix: ({ params }) => {
-						const uri = edit?.uri?.() ?? params.textDocument.uri
-						return {
-							title: `Replace '${key.text}' with '${name}'`,
-							edit: {
-								changes: {
-									[uri.toString()]: [TextEdit.replace(edit?.range?.() ?? key.range, edit?.newText?.(name) ?? name)]
-								}
-							}
-						}
-					}
-				}
-			})
-		}
-	}
 
 	return {
 		any: () => () => { },

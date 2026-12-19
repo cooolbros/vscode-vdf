@@ -18,6 +18,7 @@ import { quote } from "vdf-format"
 import { CodeActionKind, CompletionItemKind, DiagnosticSeverity, DiagnosticTag, InsertTextFormat, MarkupKind, SignatureHelpRequest, TextEdit, type CodeLens, type CodeLensParams, type Connection, type DocumentFormattingParams, type InlayHint, type ParameterInformation, type SignatureHelp, type SignatureHelpParams, type SignatureInformation, type WorkspaceEdit } from "vscode-languageserver"
 import { Collection, Definitions, References, type Definition } from "../DefinitionReferences"
 import { types, type DefinitionType } from "../DefinitionTypes"
+import { checkCanonicalKey } from "../DiagnosticFactory"
 import { TextDocumentBase, type ColourInformationStringify, type Decoration, type DocumentLinkResolve, type PartialDiagnosticCodeActionReference, type TextDocumentData, type TextDocumentDiagnosticsParams, type TextDocumentInit, type VDFCompletionItem, type VDFCompletionList, type VDFCompletionParams, type VDFRenameParams } from "../TextDocumentBase"
 import clientscheme from "../VDF/clientscheme.json"
 import type { RegisterTextDocumentCapabilitiesParams, TextDocument, VDFLanguageServer } from "../VDFLanguageServer"
@@ -509,6 +510,9 @@ export class HUDAnimationsTextDocument extends TextDocumentBase<Dependencies, Gl
 								}
 							})
 						}
+						else {
+							checkCanonicalKey(definition[0].key, statement.event, diagnostics)
+						}
 					}
 
 					if ("element" in statement) {
@@ -547,6 +551,9 @@ export class HUDAnimationsTextDocument extends TextDocumentBase<Dependencies, Gl
 									}
 								})
 							}
+							else {
+								checkCanonicalKey(definition[0].key, statement.element, diagnostics)
+							}
 						}
 					}
 
@@ -573,6 +580,9 @@ export class HUDAnimationsTextDocument extends TextDocumentBase<Dependencies, Gl
 										}
 									}
 								})
+							}
+							else {
+								checkCanonicalKey(definition[0].key, statement.value, diagnostics)
 							}
 						}
 
@@ -635,6 +645,9 @@ export class HUDAnimationsTextDocument extends TextDocumentBase<Dependencies, Gl
 									}
 								}
 							})
+						}
+						else {
+							checkCanonicalKey(definition[0].key, statement.font, diagnostics)
 						}
 					}
 
