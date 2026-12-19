@@ -126,7 +126,7 @@ export class VPK {
 					i += 2
 
 					tree.value.set(
-						`${fileName}.${extension}`,
+						extension != " " ? `${fileName}.${extension}` : fileName,
 						{ type: VPKFileType.File, value: { archiveIndex, entryOffset: archiveIndex == 32767 ? headerSize + treeSize + entryOffset : entryOffset, entryLength } }
 					)
 				}
