@@ -11,7 +11,7 @@ export interface CompletionToken {
 // Error tolerant VDF line tokeniser
 export function generateTokens(line: string, position: VDFPosition): CompletionToken[] | null {
 
-	if (line.substring(position.character).includes("//")) {
+	if (line.substring(0, position.character).includes("//")) {
 		return null
 	}
 
@@ -56,33 +56,26 @@ export function generateTokens(line: string, position: VDFPosition): CompletionT
 	// https://github.com/cooolbros/vscode-vdf/issues/48
 	tokens.splice(0, tokens.findLastIndex((token) => !token.quoted && token.value == "{") + 1)
 
-	// Remove tokens after position.character
-	const currentTokenIndex = tokens.findIndex((token) => token.start <= position.character && token.end >= position.character)
-	if (currentTokenIndex != -1) {
-		// If we are inside a token, remove all tokens after current
-		tokens.splice(currentTokenIndex + 1)
-	}
-	else {
-		// If we are outside a token, remove all tokens that start after position.character
-		const nextTokenIndex = tokens.findIndex((token) => token.start > position.character)
-
-		// Only if we are not the last token
-		if (nextTokenIndex != -1) {
-			tokens.splice(nextTokenIndex + 1)
-		}
-	}
-
 	const includes = (token: CompletionToken) => {
 		return token.quoted
-			? position.character < token.end
-			: position.character <= token.end
+			? token.start < position.character && position.character < token.end
+			: token.start <= position.character && position.character <= token.end
 	}
 
-	for (const token of tokens) {
+	for (const [index, token] of tokens.entries()) {
 		if (includes(token)) {
 			token.current = true
-			break
+
+			// When we are inside a token, remove all tokens after current
+			tokens.splice(index + 1)
+			return tokens
 		}
+	}
+
+	// When we are outside a token, remove all tokens that start after position.character
+	const nextTokenIndex = tokens.findIndex((token) => token.start >= position.character)
+	if (nextTokenIndex != -1) {
+		tokens.splice(nextTokenIndex)
 	}
 
 	return tokens
