@@ -532,6 +532,9 @@ export function showWaveStatusPreviewToSide(
 									}
 
 									const children = spawner.children.filter((documentSymbol) => populationSpawnerKeys.includes(documentSymbol.key.text.toLowerCase()))
+									if (children.length == 0) {
+										return
+									}
 
 									for (const i of Array.from({ length: totalCount }).keys()) {
 										const member = children[i % children.length]!
@@ -565,6 +568,9 @@ export function showWaveStatusPreviewToSide(
 								case "RandomChoice".toLowerCase(): {
 									if (!spawner.children) {
 										return
+									if (children.length == 0) {
+										return
+									}
 									}
 
 									const children = spawner.children.filter((documentSymbol) => populationSpawnerKeys.includes(documentSymbol.key.text.toLowerCase()))
