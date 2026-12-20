@@ -1,5 +1,27 @@
 # Change Log
 
+## [6.4.0]
+ - Fix #base error when referencing a file with unknown language
+ - Fix #base definitions not normalizing paths correctly
+ - Fix #base code actions
+ - Fix not reading sequential documentation comments
+ - Fix autocompletion when line contains a comment
+ - Fix formatter not quoting tokens that include a double quote character
+ - Fix file without extension reading inside VPKs
+ - Fix JSONToVDF command incorrectly printing number and boolean types
+ - Fix Import #base templates into current popfile command sometimes inserting Templates block outside WaveSchedule
+ - Fix Wave Status Preview crash when reading empty `Squad` or `RandomChoice`
+ - VGUI:
+   - Fix Chatscheme definitions
+ - VMT:
+   - Fix diagnostics case sensitivity
+   - Fix #base autocompletion not correctly reading nested folders
+ - HUD Animations:
+   - Fix missing canonical key diagnostics
+ - Experimental WASM formatter:
+   - Fix crash when formatting document with syntax errors
+   - Add error handling
+
 ## [6.3.1]
  - Fix "Copy image" context menu items slow performance
  - [Popfile] Fix Import #base templates into current popfile command
