@@ -12,6 +12,3 @@ hudpack = { git = "https://github.com/cooolbros/HUDPack", version = "0.1.0", fea
 serde = { version = "1.0.229", features = ["derive"] }
 tsify = { version = "0.5.8", features = ["js"] }
 wasm-bindgen = { workspace = true }
-
-[profile.release]
-lto = true
