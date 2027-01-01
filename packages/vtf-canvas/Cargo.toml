@@ -7,6 +7,7 @@ edition = "2024"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+console_error_panic_hook = { workspace = true }
 vtf = { version = "0.1.0", path = "../vtf" }
 wasm-bindgen = { workspace = true }
 web-sys = { version = "0.3.99", features = ["CanvasRenderingContext2d", "ImageData"] }

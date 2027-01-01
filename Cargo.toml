@@ -9,6 +9,7 @@ codegen-units = 1
 
 [workspace.dependencies]
 bincode = { version = "2.0.1", features = ["derive", "serde"] }
+console_error_panic_hook = "0.1.7"
 derive_more = { version = "2.1.1", features = ["display"] }
 thiserror = "2.0.18"
 wasm-bindgen = "0.2.130"

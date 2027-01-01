@@ -8,6 +8,7 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 base64 = "0.23.1"
+console_error_panic_hook = { workspace = true }
 image = { version = "0.25.10", default-features = false, features = ["png"] }
 vtf = { version = "0.1.0", path = "../vtf" }
 wasm-bindgen = { workspace = true }

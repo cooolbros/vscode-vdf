@@ -5,6 +5,11 @@ use image::{ColorType, DynamicImage, ImageFormat, RgbaImage};
 use vtf::{VTF, VTFData};
 use wasm_bindgen::{JsError, prelude::wasm_bindgen};
 
+#[wasm_bindgen(start, private)]
+fn start() {
+    console_error_panic_hook::set_once();
+}
+
 #[wasm_bindgen(js_name = "VTFToPNG")]
 pub fn vtf_to_png(vtf: &VTF, size: u16) -> Result<Vec<u8>, JsError> {
     let mipmap_index = match vtf.header.mipmap_count {
