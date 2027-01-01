@@ -64,14 +64,14 @@ const fileSystems = await Promise.allSettled([...new Set(searchPaths)].map(async
 								yield {
 									path: path,
 									data: async () => {
-										const { archiveIndex, entryOffset, entryLength } = value.value
+										const { index, offset, length } = value.value
 
-										const fsPath = root.replace("_dir.vpk", `_${archiveIndex == 255 ? "_dir" : archiveIndex.toString().padStart(3, "0")}.vpk`)
+										const fsPath = root.replace("_dir.vpk", `_${index == 255 ? "_dir" : index.toString().padStart(3, "0")}.vpk`)
 
 										const file = await open(fsPath, "r")
-										const buf = Buffer.alloc(entryLength)
+										const buf = Buffer.alloc(length)
 
-										await file.read(buf, 0, entryLength, entryOffset)
+										await file.read(buf, 0, length, offset)
 										file.close()
 
 										return buf

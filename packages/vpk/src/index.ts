@@ -6,7 +6,7 @@ export const enum VPKFileType {
 export type VPKEntry = VPKFileEntry | VPKDirectoryEntry
 
 export type VPKFileEntry = { type: VPKFileType.File, value: VPKFile }
-export type VPKFile = { archiveIndex: number, entryOffset: number, entryLength: number }
+export type VPKFile = { index: number, offset: number, length: number }
 
 export type VPKDirectoryEntry = { type: VPKFileType.Directory, value: VPKDirectory }
 export type VPKDirectory = Map<string, VPKEntry>
@@ -109,13 +109,13 @@ export class VPK {
 					// const preloadBytes = data.getUint16(i, true)
 					i += 2
 
-					const archiveIndex = data.getUint16(i, true)
+					const index = data.getUint16(i, true)
 					i += 2
 
-					const entryOffset = data.getUint32(i, true)
+					const offset = data.getUint32(i, true)
 					i += 4
 
-					const entryLength = data.getUint32(i, true)
+					const length = data.getUint32(i, true)
 					i += 4
 
 					// Terminator
@@ -127,7 +127,7 @@ export class VPK {
 
 					tree.value.set(
 						extension != " " ? `${fileName}.${extension}` : fileName,
-						{ type: VPKFileType.File, value: { archiveIndex, entryOffset: archiveIndex == 32767 ? headerSize + treeSize + entryOffset : entryOffset, entryLength } }
+						{ type: VPKFileType.File, value: { index: index, offset: index == 32767 ? headerSize + treeSize + offset : offset, length: length } }
 					)
 				}
 			}

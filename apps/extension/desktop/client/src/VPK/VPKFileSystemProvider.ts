@@ -70,7 +70,7 @@ export class VPKFileSystemProvider implements vscode.FileSystemProvider {
 		switch (entry.type) {
 			case VPKFileType.File:
 				type = vscode.FileType.File
-				size = entry.value.entryLength
+				size = entry.value.length
 				break
 			case VPKFileType.Directory:
 				type = vscode.FileType.Directory
@@ -125,12 +125,12 @@ export class VPKFileSystemProvider implements vscode.FileSystemProvider {
 		const vpkUri = vscode.Uri.from(JSON.parse(new URLSearchParams(uri.query).get("root")!))
 
 		const archiveUri = vpkUri.with({
-			path: posix.join(posix.dirname(vpkUri.path), posix.basename(vpkUri.path).replace("_dir.vpk", `_${entry.value.archiveIndex == 255 ? "_dir" : entry.value.archiveIndex.toString().padStart(3, "0")}.vpk`))
+			path: posix.join(posix.dirname(vpkUri.path), posix.basename(vpkUri.path).replace("_dir.vpk", `_${entry.value.index == 255 ? "_dir" : entry.value.index.toString().padStart(3, "0")}.vpk`))
 		})
 
 		await using file = await open(archiveUri.fsPath, "r")
-		const buf = Buffer.alloc(entry.value.entryLength)
-		await file.read(buf, 0, entry.value.entryLength, entry.value.entryOffset)
+		const buf = Buffer.alloc(entry.value.length)
+		await file.read(buf, 0, entry.value.length, entry.value.offset)
 		return buf
 	}
 
