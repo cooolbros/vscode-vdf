@@ -1,7 +1,14 @@
 import { type BSPEntry, type Files, type Pakfile } from "bsp"
 import { Uri } from "common/Uri"
 import vscode from "vscode"
+import z from "zod"
 import type { BSPFactory } from "../BSPFactory"
+
+const BSPUriSchema = z
+	.string()
+	.transform((arg) => JSON.parse(arg))
+	.pipe(Uri.schema)
+	.transform((arg) => vscode.Uri.from(arg))
 
 export class BSPFileSystemProvider implements vscode.FileSystemProvider {
 
@@ -20,7 +27,7 @@ export class BSPFileSystemProvider implements vscode.FileSystemProvider {
 
 	private async resolve(uri: vscode.Uri) {
 
-		const bspUri = vscode.Uri.from(JSON.parse(new URLSearchParams(uri.query).get("root")!))
+		const bspUri = BSPUriSchema.parse(new URLSearchParams(uri.query).get("root"))
 
 		let bsp = this.bsps.get(bspUri.toString())
 		if (!bsp) {
